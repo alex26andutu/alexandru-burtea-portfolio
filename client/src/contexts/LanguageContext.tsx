@@ -90,6 +90,8 @@ interface Translations {
     email_label: string;
     /** One line covers both: the number is phone and WhatsApp alike. */
     phone_label: string;
+    /** Shown in place of email and phone in the prerendered HTML (no JavaScript). */
+    no_js_note: string;
     phone_note: string;
     linkedin_label: string;
     download_cv: string;
@@ -102,6 +104,7 @@ interface Translations {
     form_send: string;
     form_sending: string;
     form_success: string;
+    /** {email} is filled in the browser, see lib/contact.ts. */
     form_error: string;
   };
   footer: {
@@ -234,6 +237,7 @@ const translations: Record<Language, Translations> = {
       location: 'Romanian EU citizen, living and working in the Netherlands',
       email_label: 'Email',
       phone_label: 'Phone / WhatsApp',
+      no_js_note: 'My email address and phone number appear here when JavaScript is on. You can also send me a message with the form.',
       phone_note: 'Call or message me anytime',
       linkedin_label: 'LinkedIn',
       download_cv: 'Download CV',
@@ -246,7 +250,7 @@ const translations: Record<Language, Translations> = {
       form_send: 'Send message',
       form_sending: 'Sending…',
       form_success: 'Thank you — I’ll get back to you within 24 hours.',
-      form_error: 'Something went wrong. Please email me directly at info@alexandruburtea.nl.',
+      form_error: 'Something went wrong. Please email me directly at {email}.',
     },
     footer: {
       text: '© {year} Alexandru Burtea. All rights reserved.',
@@ -375,6 +379,7 @@ const translations: Record<Language, Translations> = {
       location: 'Roemeense EU-burger, woonachtig en werkzaam in Nederland',
       email_label: 'E-mail',
       phone_label: 'Telefoon / WhatsApp',
+      no_js_note: 'Mijn e-mailadres en telefoonnummer verschijnen hier als JavaScript aan staat. U kunt mij ook een bericht sturen via het formulier.',
       phone_note: 'Bel of stuur een bericht — altijd welkom',
       linkedin_label: 'LinkedIn',
       download_cv: 'CV downloaden',
@@ -387,7 +392,7 @@ const translations: Record<Language, Translations> = {
       form_send: 'Bericht versturen',
       form_sending: 'Versturen…',
       form_success: 'Bedankt — ik neem binnen 24 uur contact met u op.',
-      form_error: 'Er ging iets mis. Stuur me direct een e-mail op info@alexandruburtea.nl.',
+      form_error: 'Er ging iets mis. Stuur me direct een e-mail op {email}.',
     },
     footer: {
       text: '© {year} Alexandru Burtea. Alle rechten voorbehouden.',

@@ -9,6 +9,7 @@
 
 import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { contactDetails } from '@/lib/contact';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -179,7 +180,7 @@ export default function ContactForm() {
           aria-live="assertive"
           className="text-sm text-on-deep/80 pt-2"
         >
-          {t.contact.form_error}
+          {t.contact.form_error.replace('{email}', contactDetails()?.email ?? '')}
         </p>
       )}
     </form>
