@@ -3,27 +3,16 @@
  * Language context for EN/NL bilingual support
  */
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, ReactNode } from 'react';
+import { useLocation } from 'wouter';
+import { counterpartPath, languageOf, type Language } from '@/lib/routes';
 
-type Language = 'en' | 'nl';
-
-const STORAGE_KEY = 'lang';
-
-// Dutch is the default: the site targets employers in the Netherlands, so
-// first-time visitors (and the prerendered HTML crawlers see) get NL.
-// A visitor's explicit choice is remembered and always wins.
-const DEFAULT_LANGUAGE: Language = 'nl';
-
-function getInitialLanguage(): Language {
-  if (typeof window === 'undefined') return DEFAULT_LANGUAGE;
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === 'en' || stored === 'nl') return stored;
-  } catch {
-    /* ignore */
-  }
-  return DEFAULT_LANGUAGE;
-}
+/*
+ * The URL decides the language: Dutch at / and its pages, English under /en.
+ * Every page exists as its own prerendered file in both languages, so the
+ * toggle is a real navigation to the counterpart URL, not a client-side swap.
+ * That keeps what a crawler reads at a URL identical to what a visitor sees.
+ */
 
 interface Translations {
   nav: {
@@ -416,16 +405,13 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() => getInitialLanguage());
+  const [location] = useLocation();
+  const language = languageOf(location);
   const t = translations[language];
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      /* ignore */
-    }
+    if (lang === language) return;
+    window.location.assign(counterpartPath(location, lang) + window.location.hash);
   };
 
   // Keep <html lang> in sync for accessibility & SEO

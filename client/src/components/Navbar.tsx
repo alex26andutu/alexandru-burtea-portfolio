@@ -7,11 +7,17 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme } from '@/contexts/ThemeContext';
+import { HOME_PATH } from '@/lib/routes';
 
-export default function Navbar() {
+/*
+ * `solid`: pages without a hero photo behind the bar (category pages, 404)
+ * start in the scrolled look, since white-on-image text has no image there.
+ */
+export default function Navbar({ solid = false }: { solid?: boolean }) {
   const { language, setLanguage, t } = useLanguage();
   const { theme, toggleTheme, switchable } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolledPast, setScrolled] = useState(false);
+  const scrolled = solid || scrolledPast;
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -33,11 +39,14 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
+  // Sections live on the homepage, so the links carry its path: from a
+  // category page they go home and scroll; on the homepage they just scroll.
+  const home = HOME_PATH[language];
   const navLinks = [
-    { key: 'about', href: '#about' },
-    { key: 'portfolio', href: '#portfolio' },
-    { key: 'process', href: '#process' },
-    { key: 'contact', href: '#contact' },
+    { key: 'about', href: `${home}#about` },
+    { key: 'portfolio', href: `${home}#portfolio` },
+    { key: 'process', href: `${home}#process` },
+    { key: 'contact', href: `${home}#contact` },
   ];
 
   // Color classes: when over hero (not scrolled) we stay light-on-image;
@@ -65,7 +74,7 @@ export default function Navbar() {
         <nav className={`flex items-center justify-between h-14 md:h-16 px-4 md:px-6 rounded-2xl transition-all duration-300 ${surfaceClass}`} aria-label="Main navigation">
           {/* Logo / Name */}
           <a
-            href="#"
+            href={home}
             aria-label="Alexandru Burtea"
             className={`font-display text-lg font-semibold tracking-tight transition-colors ${logoClass}`}
           >
