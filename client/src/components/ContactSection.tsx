@@ -6,21 +6,20 @@
 
 import { useLanguage } from '@/contexts/LanguageContext';
 import ContactForm from './ContactForm';
+import { contactDetails } from '@/lib/contact';
 
 const CV_URLS: Record<'en' | 'nl', string> = {
   en: '/documents/Alexandru_Burtea_CV_EN.pdf',
   nl: '/documents/Alexandru_Burtea_CV_NL.pdf',
 };
-// One Dutch number, used for both calls and WhatsApp.
-const PHONE_NUMBER = '+31684491949';
-const PHONE_DISPLAY = '+31 6 84491949';
-const EMAIL = 'info@alexandruburtea.nl';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/alexandru-burtea-meubelmaker/';
 const LINKEDIN_DISPLAY = 'linkedin.com/in/alexandru-burtea-meubelmaker';
 
 export default function ContactSection() {
   const { t, language } = useLanguage();
-
+  // null in the prerendered HTML; filled in the browser (see lib/contact.ts).
+  // One Dutch number, used for both calls and WhatsApp.
+  const details = contactDetails();
 
   return (
     <section
@@ -55,9 +54,15 @@ export default function ContactSection() {
           {/* LEFT: direct contact + downloads */}
           <div className="space-y-8">
             <div className="space-y-0">
+              {!details && (
+                <p className="py-4 border-b border-on-deep/15 text-on-deep/75 text-sm leading-relaxed">
+                  {t.contact.no_js_note}
+                </p>
+              )}
+              {details && (<>
               {/* Email */}
               <a
-                href={`mailto:${EMAIL}`}
+                href={`mailto:${details.email}`}
                 className="group flex items-center gap-4 py-4 border-b border-on-deep/15 hover:border-primary transition-colors"
               >
                 <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
@@ -69,14 +74,14 @@ export default function ContactSection() {
                 <div className="min-w-0">
                   <p className="text-[10px] text-on-deep/65 tracking-widest uppercase mb-0.5">{t.contact.email_label}</p>
                   <span className="text-on-deep/85 group-hover:text-on-deep transition-colors text-sm break-all">
-                    {EMAIL}
+                    {details.email}
                   </span>
                 </div>
               </a>
 
               {/* Phone */}
               <a
-                href={`tel:${PHONE_NUMBER}`}
+                href={`tel:${details.phone}`}
                 className="group flex items-center gap-4 py-4 border-b border-on-deep/15 hover:border-primary transition-colors"
               >
                 <div className="w-9 h-9 flex items-center justify-center flex-shrink-0">
@@ -87,13 +92,14 @@ export default function ContactSection() {
                 <div className="min-w-0">
                   <p className="text-[10px] text-on-deep/65 tracking-widest uppercase mb-0.5">{t.contact.phone_label}</p>
                   <span className="text-on-deep/85 group-hover:text-on-deep transition-colors text-sm">
-                    {PHONE_DISPLAY}
+                    {details.phoneDisplay}
                   </span>
                   <span className="block text-[11px] text-on-deep/65 mt-0.5">
                     {t.contact.phone_note}
                   </span>
                 </div>
               </a>
+              </>)}
 
               {/* LinkedIn */}
               <a

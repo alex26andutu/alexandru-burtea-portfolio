@@ -5,7 +5,6 @@
 [build.environment]
   NODE_VERSION = "22"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# No SPA catch-all: every page is a prerendered file (see scripts/prerender.mjs).
+# /keukens is served from keukens.html, /en from en.html. Any URL without a
+# file gets dist/404.html, which Netlify serves automatically with status 404.

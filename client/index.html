@@ -16,11 +16,11 @@
     <meta name="theme-color" content="#0B0B0C" />
     <link rel="canonical" href="https://alexandruburtea.nl/" />
 
-    <!-- Language alternates (hreflang) — content is bilingual on the same URL,
-         language toggle is client-side. If you split into /en/ and /nl/
-         routes later, update these accordingly. -->
+    <!-- Language alternates (hreflang). This file is the template for every
+         page: scripts/prerender.mjs rewrites the title, description,
+         canonical, these links and the Open Graph tags per URL. -->
     <link rel="alternate" hreflang="nl"        href="https://alexandruburtea.nl/" />
-    <link rel="alternate" hreflang="en"        href="https://alexandruburtea.nl/" />
+    <link rel="alternate" hreflang="en"        href="https://alexandruburtea.nl/en" />
     <link rel="alternate" hreflang="x-default" href="https://alexandruburtea.nl/" />
 
     <!-- Open Graph -->
@@ -62,8 +62,6 @@
       "description": "Meubelmaker & interieurbouwer (Custom Furniture Maker) with 10+ years of hands-on experience. Based in the Netherlands.",
       "url": "https://alexandruburtea.nl/",
       "image": "https://alexandruburtea.nl/og-image-v3.jpg",
-      "email": "mailto:info@alexandruburtea.nl",
-      "telephone": "+31684491949",
       "nationality": { "@type": "Country", "name": "Romania" },
       "knowsLanguage": [
         { "@type": "Language", "name": "Romanian", "alternateName": "ro" },

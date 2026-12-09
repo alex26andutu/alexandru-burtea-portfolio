@@ -7,11 +7,22 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme } from '@/contexts/ThemeContext';
+import { useLocation } from 'wouter';
+import { HOME_PATH, counterpartPath } from '@/lib/routes';
 
-export default function Navbar() {
-  const { language, setLanguage, t } = useLanguage();
+/*
+ * `solid`: pages without a hero photo behind the bar (category pages, 404)
+ * start in the scrolled look, since white-on-image text has no image there.
+ */
+export default function Navbar({ solid = false }: { solid?: boolean }) {
+  const { language, t } = useLanguage();
+  const [location] = useLocation();
+  // Plain links to the paired page: a full load of its prerendered HTML, so
+  // title, description and <html lang> always match the URL.
+  const langHref = { en: counterpartPath(location, 'en'), nl: counterpartPath(location, 'nl') };
   const { theme, toggleTheme, switchable } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolledPast, setScrolled] = useState(false);
+  const scrolled = solid || scrolledPast;
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -33,11 +44,14 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
+  // Sections live on the homepage, so the links carry its path: from a
+  // category page they go home and scroll; on the homepage they just scroll.
+  const home = HOME_PATH[language];
   const navLinks = [
-    { key: 'about', href: '#about' },
-    { key: 'portfolio', href: '#portfolio' },
-    { key: 'process', href: '#process' },
-    { key: 'contact', href: '#contact' },
+    { key: 'about', href: `${home}#about` },
+    { key: 'portfolio', href: `${home}#portfolio` },
+    { key: 'process', href: `${home}#process` },
+    { key: 'contact', href: `${home}#contact` },
   ];
 
   // Color classes: when over hero (not scrolled) we stay light-on-image;
@@ -65,7 +79,7 @@ export default function Navbar() {
         <nav className={`flex items-center justify-between h-14 md:h-16 px-4 md:px-6 rounded-2xl transition-all duration-300 ${surfaceClass}`} aria-label="Main navigation">
           {/* Logo / Name */}
           <a
-            href="#"
+            href={home}
             aria-label="Alexandru Burtea"
             className={`font-display text-lg font-semibold tracking-tight transition-colors ${logoClass}`}
           >
@@ -91,10 +105,10 @@ export default function Navbar() {
               aria-label="Language"
               className={`flex items-center rounded-lg border text-xs font-medium overflow-hidden transition-colors ${langBorderClass}`}
             >
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                aria-pressed={language === 'en'}
+              <a
+                href={langHref.en}
+                hrefLang="en"
+                aria-current={language === 'en' ? 'true' : undefined}
                 className={`px-3 py-1.5 transition-colors ${
                   language === 'en'
                     ? 'bg-primary text-primary-foreground'
@@ -102,11 +116,11 @@ export default function Navbar() {
                 }`}
               >
                 EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('nl')}
-                aria-pressed={language === 'nl'}
+              </a>
+              <a
+                href={langHref.nl}
+                hrefLang="nl"
+                aria-current={language === 'nl' ? 'true' : undefined}
                 className={`px-3 py-1.5 transition-colors ${
                   language === 'nl'
                     ? 'bg-primary text-primary-foreground'
@@ -114,7 +128,7 @@ export default function Navbar() {
                 }`}
               >
                 NL
-              </button>
+              </a>
             </div>
 
             {/* Theme toggle */}
@@ -183,10 +197,10 @@ export default function Navbar() {
                 aria-label="Language"
                 className="flex items-center rounded-lg border border-border text-xs font-medium overflow-hidden"
               >
-                <button
-                  type="button"
-                  onClick={() => setLanguage('en')}
-                  aria-pressed={language === 'en'}
+                <a
+                  href={langHref.en}
+                  hrefLang="en"
+                  aria-current={language === 'en' ? 'true' : undefined}
                   className={`px-3 py-1.5 transition-colors ${
                     language === 'en'
                       ? 'bg-primary text-primary-foreground'
@@ -194,11 +208,11 @@ export default function Navbar() {
                   }`}
                 >
                   EN
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLanguage('nl')}
-                  aria-pressed={language === 'nl'}
+                </a>
+                <a
+                  href={langHref.nl}
+                  hrefLang="nl"
+                  aria-current={language === 'nl' ? 'true' : undefined}
                   className={`px-3 py-1.5 transition-colors ${
                     language === 'nl'
                       ? 'bg-primary text-primary-foreground'
@@ -206,7 +220,7 @@ export default function Navbar() {
                   }`}
                 >
                   NL
-                </button>
+                </a>
               </div>
             </div>
 

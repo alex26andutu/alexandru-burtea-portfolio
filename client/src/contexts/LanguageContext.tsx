@@ -3,27 +3,16 @@
  * Language context for EN/NL bilingual support
  */
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, ReactNode } from 'react';
+import { useLocation } from 'wouter';
+import { languageOf, type Language } from '@/lib/routes';
 
-type Language = 'en' | 'nl';
-
-const STORAGE_KEY = 'lang';
-
-// Dutch is the default: the site targets employers in the Netherlands, so
-// first-time visitors (and the prerendered HTML crawlers see) get NL.
-// A visitor's explicit choice is remembered and always wins.
-const DEFAULT_LANGUAGE: Language = 'nl';
-
-function getInitialLanguage(): Language {
-  if (typeof window === 'undefined') return DEFAULT_LANGUAGE;
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === 'en' || stored === 'nl') return stored;
-  } catch {
-    /* ignore */
-  }
-  return DEFAULT_LANGUAGE;
-}
+/*
+ * The URL decides the language: Dutch at / and its pages, English under /en.
+ * Every page exists as its own prerendered file in both languages, so the
+ * toggle (in Navbar) is a plain link to the counterpart URL, not a client-side swap.
+ * That keeps what a crawler reads at a URL identical to what a visitor sees.
+ */
 
 interface Translations {
   nav: {
@@ -101,6 +90,8 @@ interface Translations {
     email_label: string;
     /** One line covers both: the number is phone and WhatsApp alike. */
     phone_label: string;
+    /** Shown in place of email and phone in the prerendered HTML (no JavaScript). */
+    no_js_note: string;
     phone_note: string;
     linkedin_label: string;
     download_cv: string;
@@ -113,6 +104,7 @@ interface Translations {
     form_send: string;
     form_sending: string;
     form_success: string;
+    /** {email} is filled in the browser, see lib/contact.ts. */
     form_error: string;
   };
   footer: {
@@ -245,6 +237,7 @@ const translations: Record<Language, Translations> = {
       location: 'Romanian EU citizen, living and working in the Netherlands',
       email_label: 'Email',
       phone_label: 'Phone / WhatsApp',
+      no_js_note: 'My email address and phone number appear here when JavaScript is on. You can also send me a message with the form.',
       phone_note: 'Call or message me anytime',
       linkedin_label: 'LinkedIn',
       download_cv: 'Download CV',
@@ -257,7 +250,7 @@ const translations: Record<Language, Translations> = {
       form_send: 'Send message',
       form_sending: 'Sending…',
       form_success: 'Thank you — I’ll get back to you within 24 hours.',
-      form_error: 'Something went wrong. Please email me directly at info@alexandruburtea.nl.',
+      form_error: 'Something went wrong. Please email me directly at {email}.',
     },
     footer: {
       text: '© {year} Alexandru Burtea. All rights reserved.',
@@ -386,6 +379,7 @@ const translations: Record<Language, Translations> = {
       location: 'Roemeense EU-burger, woonachtig en werkzaam in Nederland',
       email_label: 'E-mail',
       phone_label: 'Telefoon / WhatsApp',
+      no_js_note: 'Mijn e-mailadres en telefoonnummer verschijnen hier als JavaScript aan staat. U kunt mij ook een bericht sturen via het formulier.',
       phone_note: 'Bel of stuur een bericht — altijd welkom',
       linkedin_label: 'LinkedIn',
       download_cv: 'CV downloaden',
@@ -398,7 +392,7 @@ const translations: Record<Language, Translations> = {
       form_send: 'Bericht versturen',
       form_sending: 'Versturen…',
       form_success: 'Bedankt — ik neem binnen 24 uur contact met u op.',
-      form_error: 'Er ging iets mis. Stuur me direct een e-mail op info@alexandruburtea.nl.',
+      form_error: 'Er ging iets mis. Stuur me direct een e-mail op {email}.',
     },
     footer: {
       text: '© {year} Alexandru Burtea. Alle rechten voorbehouden.',
@@ -409,24 +403,15 @@ const translations: Record<Language, Translations> = {
 
 interface LanguageContextType {
   language: Language;
-  setLanguage: (lang: Language) => void;
   t: Translations;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() => getInitialLanguage());
+  const [location] = useLocation();
+  const language = languageOf(location);
   const t = translations[language];
-
-  const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      /* ignore */
-    }
-  };
 
   // Keep <html lang> in sync for accessibility & SEO
   useEffect(() => {
@@ -436,7 +421,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={{ language, t }}>
       {children}
     </LanguageContext.Provider>
   );

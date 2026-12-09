@@ -1,0 +1,4 @@
+# pnpm 10 reads its settings here; the "pnpm" field in package.json is ignored.
+
+overrides:
+  tailwindcss>nanoid: 3.3.7

@@ -22,7 +22,7 @@ function parseValue(raw: string): Parsed {
 export function useCountUp(
   rawValue: string,
   durationMs = 1400
-): { ref: React.RefObject<HTMLElement>; display: string } {
+): { ref: React.RefObject<HTMLElement | null>; display: string } {
   const ref = useRef<HTMLElement>(null);
   const parsed = parseValue(rawValue);
   const [current, setCurrent] = useState<number>(parsed.number ?? 0);
@@ -53,7 +53,7 @@ export function useCountUp(
             const start = performance.now();
             const target = parsed.number as number;
 
-            function tick(now: number) {
+            const tick = (now: number) => {
               const elapsed = now - start;
               const t = Math.min(1, elapsed / durationMs);
               // Ease-out cubic for natural deceleration
@@ -64,7 +64,7 @@ export function useCountUp(
               } else {
                 setCurrent(target);
               }
-            }
+            };
 
             window.requestAnimationFrame(tick);
             observer.disconnect();
