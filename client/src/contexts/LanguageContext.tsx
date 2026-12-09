@@ -5,12 +5,12 @@
 
 import { createContext, useContext, useEffect, ReactNode } from 'react';
 import { useLocation } from 'wouter';
-import { counterpartPath, languageOf, type Language } from '@/lib/routes';
+import { languageOf, type Language } from '@/lib/routes';
 
 /*
  * The URL decides the language: Dutch at / and its pages, English under /en.
  * Every page exists as its own prerendered file in both languages, so the
- * toggle is a real navigation to the counterpart URL, not a client-side swap.
+ * toggle (in Navbar) is a plain link to the counterpart URL, not a client-side swap.
  * That keeps what a crawler reads at a URL identical to what a visitor sees.
  */
 
@@ -403,7 +403,6 @@ const translations: Record<Language, Translations> = {
 
 interface LanguageContextType {
   language: Language;
-  setLanguage: (lang: Language) => void;
   t: Translations;
 }
 
@@ -414,11 +413,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const language = languageOf(location);
   const t = translations[language];
 
-  const setLanguage = (lang: Language) => {
-    if (lang === language) return;
-    window.location.assign(counterpartPath(location, lang) + window.location.hash);
-  };
-
   // Keep <html lang> in sync for accessibility & SEO
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -427,7 +421,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={{ language, t }}>
       {children}
     </LanguageContext.Provider>
   );

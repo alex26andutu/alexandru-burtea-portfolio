@@ -7,14 +7,19 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { HOME_PATH } from '@/lib/routes';
+import { useLocation } from 'wouter';
+import { HOME_PATH, counterpartPath } from '@/lib/routes';
 
 /*
  * `solid`: pages without a hero photo behind the bar (category pages, 404)
  * start in the scrolled look, since white-on-image text has no image there.
  */
 export default function Navbar({ solid = false }: { solid?: boolean }) {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, t } = useLanguage();
+  const [location] = useLocation();
+  // Plain links to the paired page: a full load of its prerendered HTML, so
+  // title, description and <html lang> always match the URL.
+  const langHref = { en: counterpartPath(location, 'en'), nl: counterpartPath(location, 'nl') };
   const { theme, toggleTheme, switchable } = useTheme();
   const [scrolledPast, setScrolled] = useState(false);
   const scrolled = solid || scrolledPast;
@@ -100,10 +105,10 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
               aria-label="Language"
               className={`flex items-center rounded-lg border text-xs font-medium overflow-hidden transition-colors ${langBorderClass}`}
             >
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                aria-pressed={language === 'en'}
+              <a
+                href={langHref.en}
+                hrefLang="en"
+                aria-current={language === 'en' ? 'true' : undefined}
                 className={`px-3 py-1.5 transition-colors ${
                   language === 'en'
                     ? 'bg-primary text-primary-foreground'
@@ -111,11 +116,11 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                 }`}
               >
                 EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('nl')}
-                aria-pressed={language === 'nl'}
+              </a>
+              <a
+                href={langHref.nl}
+                hrefLang="nl"
+                aria-current={language === 'nl' ? 'true' : undefined}
                 className={`px-3 py-1.5 transition-colors ${
                   language === 'nl'
                     ? 'bg-primary text-primary-foreground'
@@ -123,7 +128,7 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                 }`}
               >
                 NL
-              </button>
+              </a>
             </div>
 
             {/* Theme toggle */}
@@ -192,10 +197,10 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                 aria-label="Language"
                 className="flex items-center rounded-lg border border-border text-xs font-medium overflow-hidden"
               >
-                <button
-                  type="button"
-                  onClick={() => setLanguage('en')}
-                  aria-pressed={language === 'en'}
+                <a
+                  href={langHref.en}
+                  hrefLang="en"
+                  aria-current={language === 'en' ? 'true' : undefined}
                   className={`px-3 py-1.5 transition-colors ${
                     language === 'en'
                       ? 'bg-primary text-primary-foreground'
@@ -203,11 +208,11 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                   }`}
                 >
                   EN
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLanguage('nl')}
-                  aria-pressed={language === 'nl'}
+                </a>
+                <a
+                  href={langHref.nl}
+                  hrefLang="nl"
+                  aria-current={language === 'nl' ? 'true' : undefined}
                   className={`px-3 py-1.5 transition-colors ${
                     language === 'nl'
                       ? 'bg-primary text-primary-foreground'
@@ -215,7 +220,7 @@ export default function Navbar({ solid = false }: { solid?: boolean }) {
                   }`}
                 >
                   NL
-                </button>
+                </a>
               </div>
             </div>
 
