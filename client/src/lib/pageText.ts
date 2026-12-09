@@ -61,7 +61,7 @@ export const CATEGORY_TEXT: Partial<Record<PhotoCategory, Record<Language, Categ
       title: 'Custom living room furniture | Alexandru Burtea',
       description: 'Custom living room furniture by furniture maker Alexandru Burtea: media walls, floating units, sideboards and built-in shelving.',
       h1: 'Living rooms',
-      intro: 'Furniture for the living room: media walls, floating units, sideboards and built-in shelving. Each piece is made to size, so it fits the wall or recess exactly.',
+      intro: 'Furniture for the living room: media walls, floating units, sideboards and built-in cupboards. Each piece is made to size, so it fits the wall or recess exactly.',
     },
   },
   bedroom_wardrobe: {
@@ -69,13 +69,13 @@ export const CATEGORY_TEXT: Partial<Record<PhotoCategory, Record<Language, Categ
       title: 'Slaapkamers en kasten op maat | Alexandru Burtea',
       description: 'Kasten op maat van meubelmaker Alexandru Burtea: inloopkasten, kledingkasten, kaptafels en kasten met glazen deuren.',
       h1: 'Slaapkamers en kasten',
-      intro: 'Inloopkasten, kledingkasten, kaptafels en kasten met glazen deuren. Een kast op maat loopt door tot het plafond en gebruikt de hoeken die een standaardkast laat liggen.',
+      intro: 'Inloopkasten, kledingkasten, kaptafels en kasten met glazen deuren. Een kast op maat kan doorlopen tot het plafond en benut ook de hoeken die een standaardkast laat liggen.',
     },
     en: {
       title: 'Bedrooms and fitted wardrobes | Alexandru Burtea',
       description: 'Fitted wardrobes by furniture maker Alexandru Burtea: walk-in wardrobes, fitted cupboards, dressing tables and glazed-door units.',
       h1: 'Bedrooms and wardrobes',
-      intro: 'Walk-in wardrobes, fitted wardrobes, dressing tables and units with glass doors. A made-to-measure wardrobe runs up to the ceiling and uses the corners a standard one leaves empty.',
+      intro: 'Walk-in wardrobes, fitted wardrobes, dressing tables and units with glass doors. A made-to-measure wardrobe can run up to the ceiling and uses the corners a standard one leaves empty.',
     },
   },
   hallway: {
@@ -97,13 +97,13 @@ export const CATEGORY_TEXT: Partial<Record<PhotoCategory, Record<Language, Categ
       title: 'Badkamermeubels op maat | Alexandru Burtea',
       description: 'Badkamermeubels op maat van meubelmaker Alexandru Burtea: badmeubels en badkamerkasten, ook met lade-indelingen op maat.',
       h1: 'Badkamers',
-      intro: 'Badmeubels en kasten voor de badkamer, ook met lade-indelingen op maat. Ze worden gemaakt voor de maten van die ene badkamer.',
+      intro: 'Badmeubels en kasten voor de badkamer, ook met lade-indelingen op maat. Elk meubel wordt gemaakt op de maten van de badkamer waar het komt.',
     },
     en: {
       title: 'Custom bathroom furniture | Alexandru Burtea',
       description: 'Custom bathroom furniture by furniture maker Alexandru Burtea: vanity units and bathroom storage, including fitted drawer interiors.',
       h1: 'Bathrooms',
-      intro: 'Vanity units and bathroom cupboards, some with made-to-measure drawer interiors. Each one is made for the measurements of that one bathroom.',
+      intro: 'Vanity units and bathroom cupboards, some with made-to-measure drawer interiors. Each piece is made to the measurements of the bathroom it goes in.',
     },
   },
   office_reception: {
@@ -111,13 +111,13 @@ export const CATEGORY_TEXT: Partial<Record<PhotoCategory, Record<Language, Categ
       title: 'Kantoren en recepties op maat | Alexandru Burtea',
       description: 'Zakelijk interieur op maat van meubelmaker Alexandru Burtea: ontvangstbalies, kastenwanden voor kantoren en zakelijke inrichting.',
       h1: 'Kantoren en recepties',
-      intro: 'Ontvangstbalies, kastenwanden voor kantoren en ander zakelijk interieur. Dit zijn meubels die elke dag intensief gebruikt worden.',
+      intro: 'Ontvangstbalies, kastenwanden voor kantoren en ander zakelijk interieur. Deze meubels moeten tegen dagelijks gebruik door veel mensen kunnen.',
     },
     en: {
       title: 'Offices and reception desks | Alexandru Burtea',
       description: 'Commercial interiors by furniture maker Alexandru Burtea: reception desks, office storage walls and commercial fit-outs.',
       h1: 'Offices and receptions',
-      intro: 'Reception desks, storage walls for offices and other commercial interiors. This is furniture that gets heavy use every day.',
+      intro: 'Reception desks, storage walls for offices and other commercial interiors. This furniture has to stand up to daily use by a lot of people.',
     },
   },
 };
